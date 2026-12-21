@@ -1,0 +1,81 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta http-equiv="Expires" content="Thu, 01 Dec 1994 16:00:00 GMT"><META http-equiv="Content-Style-Type" content="text/css"><LINK rel="stylesheet" href="WHR-G300N-160149-style-ENG.css" type="text/css"><LINK rel="stylesheet" href="WHR-G300N-160149-style-ad-ENG.css" type="text/css">
+<script src="OpenHelp.html"></script>
+<script src="OnceOnly.html"></script>
+<script language="JavaScript">
+
+function init()
+{
+	if ("0" == "1")	
+		document.getElementById("id_Guest_Packet").style.display = "";		
+}
+
+</script>
+</head>
+<body class="BFK_BODY"  onload="init();" >
+<br>
+<form   onsubmit="return onceOnly(this);" action="packet.html" method="POST">
+     <table class="AD_INFO">
+           <tr>
+             <th rowspan="2" >インターフェース</th>
+             <th colspan="2">送信パケット数</th>
+             <th colspan="2">受信パケット数</th>
+           </tr>
+           <tr>
+             <th>&nbsp;&nbsp;正常&nbsp;&nbsp;</th>
+             <th>エラー</th>
+             <th>&nbsp;&nbsp;正常&nbsp;&nbsp;</th>
+             <th>エラー</th>
+           </tr>
+	   <tr  >
+	     <th>Internet側有線</th>
+	     <td><div class="DIGIT"><!--0-->55858171</div></td>
+	     <td><div class="DIGIT"><!--0-->7237</div></td>
+	     <td><div class="DIGIT"><!--0-->25785753</div></td>
+	     <td><div class="DIGIT"><!--0-->0</div></td>
+   	   </tr>
+   	 
+	   <tr>
+	     <th>LAN側有線</th>
+	     <td><div class="DIGIT"><!--1161-->296473644</div></td>
+	     <td><div class="DIGIT"><!--0-->0</div></td>
+	     <td><div class="DIGIT"><!--1660-->335363326</div></td>
+	     <td><div class="DIGIT"><!--0-->0</div></td>
+   	   </tr>
+	   <tr>
+	     <th>LAN側無線&#x28;2.4GHz&#x29;</th>
+	     <td><div class="DIGIT"><!--203-->206987499</div></td>
+	     <td><div class="DIGIT"><!--0-->811</div></td>
+	     <td><div class="DIGIT"><!--0-->83141651</div></td>
+	     <td><div class="DIGIT"><!--0-->0</div></td>
+   	   </tr>
+	   <tr>
+	     <th>LAN側無線&#x28;5GHz&#x29;</th>
+	     <td><div class="DIGIT"><!--203-->149677838</div></td>
+	     <td><div class="DIGIT"><!--0-->46082</div></td>
+	     <td><div class="DIGIT"><!--0-->70477943</div></td>
+	     <td><div class="DIGIT"><!--0-->0</div></td>
+   	   </tr>	   
+	   <tr id="id_Guest_Packet" style="display:none;">
+	     <th>ゲストポート</th>
+	     <td><div class="DIGIT"><!--203-->0</div></td>
+	     <td><div class="DIGIT"><!--0-->0</div></td>
+	     <td><div class="DIGIT"><!--0-->0</div></td>
+	     <td><div class="DIGIT"><!--0-->0</div></td>
+   	   </tr>
+     </table>
+     <p>
+     	<!--<input type="submit" value="Refresh" name="packet_exec">-->
+     	<input type="button" value="現在の状態を表示" onClick="location.href='packet.html'">
+     </p>
+     <input type="hidden" name="nosave_session_num" value="111111111">
+</form>
+</body>
+</html>

@@ -1,0 +1,167 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connexion au routeur",
+        "description": "Saisissez l'adresse et les identifiants administrateur du Buffalo AirStation. L'intégration ne fait que lire des pages d'état et ne modifie jamais un réglage.",
+        "data": {
+          "host": "Hôte",
+          "username": "Nom d'utilisateur",
+          "password": "Mot de passe"
+        },
+        "data_description": {
+          "host": "Adresse IP du routeur (192.168.11.1 par défaut).",
+          "password": "Conservé dans l'entrée de configuration de Home Assistant."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Saisir à nouveau le mot de passe",
+        "description": "Le routeur a refusé le mot de passe enregistré. Saisissez le mot de passe administrateur actuel.",
+        "data": {
+          "password": "Mot de passe"
+        },
+        "data_description": {
+          "password": "Conservé dans l'entrée de configuration de Home Assistant."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de joindre le routeur. Vérifiez l'adresse et que Home Assistant est sur le réseau du routeur.",
+      "invalid_auth": "Connexion refusée. Vérifiez le nom d'utilisateur et le mot de passe, et que personne d'autre n'est connecté à l'interface web du routeur.",
+      "cannot_identify": "Connecté, mais l'adresse MAC du routeur n'a pas pu être lue sur la page d'état.",
+      "unknown": "Erreur inattendue. Consultez le journal de Home Assistant pour plus de détails."
+    },
+    "abort": {
+      "already_configured": "Ce routeur est déjà configuré.",
+      "reauth_successful": "Mot de passe mis à jour."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Interrogation",
+        "data": {
+          "scan_interval": "Intervalle d'interrogation (secondes)",
+          "keep_session": "Garder la session du routeur ouverte"
+        },
+        "data_description": {
+          "scan_interval": "Entre 60 et 3600 secondes. Chaque interrogation dure environ 15 secondes, car le routeur exige des pauses entre les requêtes.",
+          "keep_session": "Désactivé : déconnexion après chaque interrogation, pour que l'interface web du routeur reste utilisable. Activé : une seule session est réutilisée (l'interface web peut alors être bloquée)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "connection_method": {
+        "name": "Méthode de connexion"
+      },
+      "internet_status": {
+        "name": "État d'Internet",
+        "state": {
+          "connected": "Connecté",
+          "disconnected": "Déconnecté",
+          "other": "Autre"
+        }
+      },
+      "ipv4_address": {
+        "name": "Adresse IPv4"
+      },
+      "available_ports": {
+        "name": "Ports disponibles"
+      },
+      "wan_link": {
+        "name": "Lien WAN"
+      },
+      "ipv6_status": {
+        "name": "État IPv6"
+      },
+      "ipv6_address": {
+        "name": "Adresse IPv6"
+      },
+      "firmware": {
+        "name": "Micrologiciel"
+      },
+      "dhcp_leases": {
+        "name": "Baux DHCP"
+      },
+      "last_log_event": {
+        "name": "Dernier événement du journal"
+      },
+      "connected_devices": {
+        "name": "Appareils connectés"
+      },
+      "wan_packets_sent": {
+        "name": "Paquets envoyés Internet"
+      },
+      "wan_packets_received": {
+        "name": "Paquets reçus Internet"
+      },
+      "wan_tx_errors": {
+        "name": "Erreurs d'émission Internet"
+      },
+      "wan_rx_errors": {
+        "name": "Erreurs de réception Internet"
+      },
+      "lan_packets_sent": {
+        "name": "Paquets envoyés LAN filaire"
+      },
+      "lan_packets_received": {
+        "name": "Paquets reçus LAN filaire"
+      },
+      "lan_tx_errors": {
+        "name": "Erreurs d'émission LAN filaire"
+      },
+      "lan_rx_errors": {
+        "name": "Erreurs de réception LAN filaire"
+      },
+      "wifi_2g_packets_sent": {
+        "name": "Paquets envoyés Wi-Fi 2,4 GHz"
+      },
+      "wifi_2g_packets_received": {
+        "name": "Paquets reçus Wi-Fi 2,4 GHz"
+      },
+      "wifi_2g_tx_errors": {
+        "name": "Erreurs d'émission Wi-Fi 2,4 GHz"
+      },
+      "wifi_2g_rx_errors": {
+        "name": "Erreurs de réception Wi-Fi 2,4 GHz"
+      },
+      "wifi_5g_packets_sent": {
+        "name": "Paquets envoyés Wi-Fi 5 GHz"
+      },
+      "wifi_5g_packets_received": {
+        "name": "Paquets reçus Wi-Fi 5 GHz"
+      },
+      "wifi_5g_tx_errors": {
+        "name": "Erreurs d'émission Wi-Fi 5 GHz"
+      },
+      "wifi_5g_rx_errors": {
+        "name": "Erreurs de réception Wi-Fi 5 GHz"
+      },
+      "guest_packets_sent": {
+        "name": "Paquets envoyés Port invité"
+      },
+      "guest_packets_received": {
+        "name": "Paquets reçus Port invité"
+      },
+      "guest_tx_errors": {
+        "name": "Erreurs d'émission Port invité"
+      },
+      "guest_rx_errors": {
+        "name": "Erreurs de réception Port invité"
+      }
+    },
+    "binary_sensor": {
+      "internet": {
+        "name": "Internet"
+      },
+      "wifi_2g": {
+        "name": "Wi-Fi 2,4 GHz"
+      },
+      "wifi_5g": {
+        "name": "Wi-Fi 5 GHz"
+      }
+    }
+  }
+}

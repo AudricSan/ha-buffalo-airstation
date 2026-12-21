@@ -1,0 +1,104 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+</head>
+<body>
+  <table class="AD_TTL2">
+    <tbody><tr><td id="t_cintent">
+     リース情報の新規追加   
+    </td></tr>
+    </tbody>
+</table>
+
+  <table class="AD_SET">
+    <tr>
+      <th>IPアドレス</th>
+      <td>
+        <input type="text" name="nosave_dhcp_ip" id="id_IP" size="20" maxlength="15">
+      </td>
+    </tr>
+	<tr>
+      <th>MACアドレス</th>
+      <td>
+        <input type="text" name="nosave_dhcp_mac" id="id_MAC" size="20" maxlength="17">
+      </td>
+    </tr>
+  </table>
+  <div id="add_btn_section" >
+	<p><input type="button" value="新規追加" onClick="SetDHCP('add')">
+	<input type="button" value="キャンセル" onClick="return_info()"></p>
+  </div>
+  <div id="edit_btn_section" style="display: none;">
+  	<p><input type="button" value="修正保存" onClick="SetDHCP('edit')">
+    	<input type="button" value="修正中止" onClick="location.href='dhcps_lease.html'"></p>
+  </div>
+<input type="hidden" name="nosave_session_num" value="792515117">
+</form>
+
+<form id="dhcpreserved_status" name="dhcpreserved_status" method="post">
+ <table class="AD_TTL2">
+    <tbody>
+    <tr><td>リース情報 </td></tr>
+    </tbody>
+  </table>  
+  <table class="AD_LIST">
+   <input type="hidden" name="nosave_DDelete" id="id_DDelete" value="" disabled>
+    <tbody>
+    <tr>
+      <th>IPアドレス</th>
+      <th>MACアドレス</th>
+      <th>リース期間</th>
+      <th>状態</th>
+      <th>操作</th>
+    </tr>
+    <tr id="err_section" style="display: none;">
+    	<td id="id_err_ip">&nbsp;</td>
+	<td id="id_err_mac">&nbsp;</td>
+	<td>--:--:--</td>
+	<td>手動割当</td>
+        <td><center><span class="C_MOD">修正中</span></center></td>
+    </tr>
+	<tr><td><div name="DHCPLANIP1">&#49&#57&#50&#46&#49&#54&#56&#46&#49&#49&#46&#53&#49</div></td>
+<td><div name="DHCPLMAC1">&#48&#50:&#48&#48:&#48&#48:&#48&#48:&#48&#48:&#49&#49</div></td>
+<td><div name="LeasePeriod1">--:--:--</div></td>
+<td><div name="DHCPLease1">手動割当</div></td>
+<td id="id_BtuStatus1"><input type="button" value="修正"  onClick="rule_edit('1');"><input type="button" value="削除" onClick="rule_delete('1');"></td></tr>
+<input type="hidden" id="id_TblIP1" value="&#49&#57&#50&#46&#49&#54&#56&#46&#49&#49&#46&#53&#49">
+<input type="hidden" id="id_TblMAC1" value="&#48&#50:&#48&#48:&#48&#48:&#48&#48:&#48&#48:&#49&#49">
+<input type="hidden" id="id_TblAutoManual1" value="0">
+	<tr><td><div name="DHCPLANIP2">&#49;&#57;&#50;&#46;&#49;&#54;&#56;&#46;&#49;&#49;&#46;&#53;&#52;</div></td>
+<td><div name="DHCPLMAC2">&#48;&#50;:&#48;&#48;:&#48;&#48;:&#48;&#48;:&#48;&#48;:&#49;A</div></td>
+<td><div name="LeasePeriod2">--:--:--</div></td>
+<td><div name="DHCPLease2">手動割当</div></td>
+<td id="id_BtuStatus2"><input type="button" value="修正"  onClick="rule_edit('2');"><input type="button" value="削除" onClick="rule_delete('2');"></td></tr>
+<input type="hidden" id="id_TblIP2" value="&#49;&#57;&#50;&#46;&#49;&#54;&#56;&#46;&#49;&#49;&#46;&#53;&#52;">
+<input type="hidden" id="id_TblMAC2" value="&#48;&#50;:&#48;&#48;:&#48;&#48;:&#48;&#48;:&#48;&#48;:&#49;A">
+<input type="hidden" id="id_TblAutoManual2" value="0">
+	<tr><td><div name="DHCPLANIP3">&#49&#57&#50&#46&#49&#54&#56&#46&#49&#49&#46&#53&#50</div></td>
+<td><div name="DHCPLMAC3">&#48&#50:&#48&#48:&#48&#48:&#48&#48:&#48&#48:AB</div></td>
+<td><div name="LeasePeriod3">--:--:--</div></td>
+<td><div name="DHCPLease3">手動割当</div></td>
+<td id="id_BtuStatus3"><input type="button" value="修正"  onClick="rule_edit('3');"><input type="button" value="削除" onClick="rule_delete('3');"></td></tr>
+<input type="hidden" id="id_TblIP3" value="&#49&#57&#50&#46&#49&#54&#56&#46&#49&#49&#46&#53&#50">
+<input type="hidden" id="id_TblMAC3" value="&#48&#50:&#48&#48:&#48&#48:&#48&#48:&#48&#48:AB">
+<input type="hidden" id="id_TblAutoManual3" value="0">
+	<tr><td><div name="DHCPLANIP4">&#49&#57&#50&#46&#49&#54&#56&#46&#49&#49&#46&#49&#51&#48</div></td>
+<td><div name="DHCPLMAC4">&#48&#50:&#48&#48:&#48&#48:&#48&#48:&#48&#48:CD</div></td>
+<td><div name="LeasePeriod4">11:59:30</div></td>
+<td><div name="DHCPLease4">自動割当</div></td>
+<td id="id_BtuStatus4"><input type="button" value="修正"  onClick="rule_edit('4');"><input type="button" value="削除" onClick="rule_delete('4');"></td></tr>
+<input type="hidden" id="id_TblIP4" value="&#49&#57&#50&#46&#49&#54&#56&#46&#49&#49&#46&#49&#51&#48">
+<input type="hidden" id="id_TblMAC4" value="&#48&#50:&#48&#48:&#48&#48:&#48&#48:&#48&#48:CD">
+<input type="hidden" id="id_TblAutoManual4" value="1">
+	<tr><td><div name="DHCPLANIP5">(*)&#49&#57&#50&#46&#49&#54&#56&#46&#49&#49&#46&#51&#48</div></td>
+<td><div name="DHCPLMAC5">&#48&#50:&#48&#48:&#48&#48:&#48&#48:&#48&#48:&#50E</div></td>
+<td><div name="LeasePeriod5">11:12:03</div></td>
+<td><div name="DHCPLease5">自動割当</div></td>
+<td id="id_BtuStatus5"><input type="button" value="修正"  onClick="rule_edit('5');"><input type="button" value="削除" onClick="rule_delete('5');"></td></tr>
+<input type="hidden" id="id_TblIP5" value="&#49&#57&#50&#46&#49&#54&#56&#46&#49&#49&#46&#51&#48">
+<input type="hidden" id="id_TblMAC5" value="&#48&#50:&#48&#48:&#48&#48:&#48&#48:&#48&#48:&#50E">
+<input type="hidden" id="id_TblAutoManual5" value="1">
+  </table>
+   <p class="notice">(*) 設定画面を表示している機器のIPアドレス(192.168.11.30)</p> 
+</body>
+</html>

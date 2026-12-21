@@ -1,0 +1,167 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to the router",
+        "description": "Enter the address and the administrator credentials of the Buffalo AirStation. The integration only reads status pages and never changes a setting.",
+        "data": {
+          "host": "Host",
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "IP address of the router (192.168.11.1 by default).",
+          "password": "Stored in the Home Assistant config entry."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-enter the password",
+        "description": "The router refused the saved password. Enter the current administrator password.",
+        "data": {
+          "password": "Password"
+        },
+        "data_description": {
+          "password": "Stored in the Home Assistant config entry."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the router. Check the address and that Home Assistant is on the router's network.",
+      "invalid_auth": "Login refused. Check the user name and password, and that nobody else is logged in to the router's web interface.",
+      "cannot_identify": "Connected, but the router's MAC address could not be read from the status page.",
+      "unknown": "Unexpected error. See the Home Assistant log for details."
+    },
+    "abort": {
+      "already_configured": "This router is already configured.",
+      "reauth_successful": "Password updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "keep_session": "Keep the router session open"
+        },
+        "data_description": {
+          "scan_interval": "Between 60 and 3600 seconds. Each poll takes about 15 seconds because the router needs pauses between requests.",
+          "keep_session": "Off: log out after each poll so the router's web interface stays usable. On: reuse one session (the web interface may then be locked out)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "connection_method": {
+        "name": "Connection method"
+      },
+      "internet_status": {
+        "name": "Internet status",
+        "state": {
+          "connected": "Connected",
+          "disconnected": "Disconnected",
+          "other": "Other"
+        }
+      },
+      "ipv4_address": {
+        "name": "IPv4 address"
+      },
+      "available_ports": {
+        "name": "Available ports"
+      },
+      "wan_link": {
+        "name": "WAN link"
+      },
+      "ipv6_status": {
+        "name": "IPv6 status"
+      },
+      "ipv6_address": {
+        "name": "IPv6 address"
+      },
+      "firmware": {
+        "name": "Firmware"
+      },
+      "dhcp_leases": {
+        "name": "DHCP leases"
+      },
+      "last_log_event": {
+        "name": "Last log event"
+      },
+      "connected_devices": {
+        "name": "Connected devices"
+      },
+      "wan_packets_sent": {
+        "name": "Internet packets sent"
+      },
+      "wan_packets_received": {
+        "name": "Internet packets received"
+      },
+      "wan_tx_errors": {
+        "name": "Internet transmit errors"
+      },
+      "wan_rx_errors": {
+        "name": "Internet receive errors"
+      },
+      "lan_packets_sent": {
+        "name": "LAN (wired) packets sent"
+      },
+      "lan_packets_received": {
+        "name": "LAN (wired) packets received"
+      },
+      "lan_tx_errors": {
+        "name": "LAN (wired) transmit errors"
+      },
+      "lan_rx_errors": {
+        "name": "LAN (wired) receive errors"
+      },
+      "wifi_2g_packets_sent": {
+        "name": "Wi-Fi 2.4 GHz packets sent"
+      },
+      "wifi_2g_packets_received": {
+        "name": "Wi-Fi 2.4 GHz packets received"
+      },
+      "wifi_2g_tx_errors": {
+        "name": "Wi-Fi 2.4 GHz transmit errors"
+      },
+      "wifi_2g_rx_errors": {
+        "name": "Wi-Fi 2.4 GHz receive errors"
+      },
+      "wifi_5g_packets_sent": {
+        "name": "Wi-Fi 5 GHz packets sent"
+      },
+      "wifi_5g_packets_received": {
+        "name": "Wi-Fi 5 GHz packets received"
+      },
+      "wifi_5g_tx_errors": {
+        "name": "Wi-Fi 5 GHz transmit errors"
+      },
+      "wifi_5g_rx_errors": {
+        "name": "Wi-Fi 5 GHz receive errors"
+      },
+      "guest_packets_sent": {
+        "name": "Guest port packets sent"
+      },
+      "guest_packets_received": {
+        "name": "Guest port packets received"
+      },
+      "guest_tx_errors": {
+        "name": "Guest port transmit errors"
+      },
+      "guest_rx_errors": {
+        "name": "Guest port receive errors"
+      }
+    },
+    "binary_sensor": {
+      "internet": {
+        "name": "Internet"
+      },
+      "wifi_2g": {
+        "name": "Wi-Fi 2.4 GHz"
+      },
+      "wifi_5g": {
+        "name": "Wi-Fi 5 GHz"
+      }
+    }
+  }
+}

@@ -1,0 +1,444 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+</head>
+<body class="BFK_BODY" id="id_main">
+<br>
+<table class="AD_SYSINFO">
+
+	<tr>
+		<th>製品名</th>
+		<td>
+			<p align="left">
+			<!--WHR-G300N&nbsp;Ver.1.60&nbsp;(R1.49/B1.09)-->
+			<!-- SUBVER="1.49" DATE="2008/09/02 17:33:18 JST"-->
+			<div name="firmwareversion" id="firmwareversion"  style="display:none">WSR-&#49;&#49;&#54;&#54;DHPL&#50;&nbsp;Ver.&#50;.&#48;&#55;(R&#49;&#49;.&#55;&#53;/B&#49;.&#49;&#48;)</div>
+			</p>
+		</td>
+	</tr>
+  <script>
+      var firmwareversion = document.getElementById("firmwareversion").innerHTML;
+      const regex = /(R\d+\.\d+)b/;
+
+      document.getElementById("firmwareversion").innerHTML = firmwareversion.replace(regex, "$1&beta;");
+      document.getElementById("firmwareversion").style.display="";
+  </script>
+	<tr>
+		<th>エアステーション名</th>
+		<td>
+			<!--AP020000000002-->
+			<div name="DeviceName">AP020000000001</div>
+		</td>
+    </tr>
+
+	<tr style="display:none">
+		<th>本体モード切り替えスイッチ状態</th>
+		<td>
+			<!--Router Mode ON-->
+			<div name="AutoModeSwitchStatus">ROUTERモード</div>
+		</td>
+	</tr>
+
+	
+	<tr>
+		<th>動作モード</th>
+		<td>
+			<!--Router Mode ON-->
+			<div name="HardwareModeSwitchStatus">ルーターモード</div>
+		</td>
+	</tr>
+
+
+<!-- ------------------------------------------------------------------------------------- -->
+<!-- ---------------------------------------------------------------- -->
+	<tbody id="disp_internet">
+		<tr>
+			<th>Internet</th>
+			<td>
+			<form method="POST" name="info_state">
+			<table>
+				<tr>
+					<th>IPアドレス取得方法</th>
+					<td>
+						<div name="InternetIPAddress">v6プラスを使用する</div>
+					</td>
+				</tr>
+				<tr>
+									
+				</tr>
+
+<!-- ---------------------------------------- -->
+				<tr><td nowrap colspan="2" height="21"><hr></td></tr>
+ <th>状態</th>
+ <td><div name = "mapestatus">未接続</div></td>
+</tr>
+ <th>CEアドレス</th>
+ <td><div name = "ce_address">2001:db8:0:1::1</div></td>
+</tr>
+ <th>IPv4アドレス</th>
+ <td><div name = "mape_address">&#49&#57&#50&#46&#48&#46&#50&#46&#49&#48</div></td>
+ <tr><th>利用可能ポート</th>
+ <td><div name = "available_mape_port">
+4912-4927, 9008-9023, 13104-13119<br>17200-17215, 21296-21311, 25392-25407<br>29488-29503, 33584-33599, 37680-37695<br>41776-41791, 45872-45887, 49968-49983<br>54064-54079, 58160-58175, 62256-62271<br></div></td></tr>
+
+				<!---->
+				<input type="hidden" value="" name="wan_action" id="id_action">
+<!-- ---------------------------------------- -->
+
+				<tr><td colspan="2"><hr></td></tr>
+				<tr>
+					<th>有線リンク</th>
+					<td>
+					<!--Disconnected-->
+						<div name="InternetWiredLink">1000Base-T (全二重)</div>
+					</td>
+				</tr>
+				<div name="InternetMac"><tr>
+	<th>MACアドレス</th>
+	<td>02:00:00:00:00:01</td>
+</tr>
+</div>
+			</table>
+			<input type="hidden" name="nosave_session_num" value="111111111">
+			</form>
+			</td>
+		</tr>
+	</tbody>
+<!-- --------------------------------------------------------------------------------------- -->
+
+	<tbody id="disp_router_lan">
+		<tr>
+			<th>LAN</th>
+			<td>
+			<table>
+				<tr>
+					<th>IPアドレス</th>
+					<td>
+						<!--192.0.2.254--><div name="LanIPAddr">192.168.11.1</div>            
+					</td>
+				</tr>
+				<tr>
+					<th>サブネットマスク</th>
+					<td>
+						<!--255.255.255.0--><div name="LanNetmask">255.255.255.0</div></td>    
+				</tr>
+				<tr>
+					<th>DHCPサーバー</th>
+					<td><!--Disabled-->
+						<div name="DHCPStatus">有効</div>    
+					</td>
+				</tr>
+				<tr>
+					<th>MACアドレス</th>
+					<td>
+						<!--02:00:00:00:00:02--><div name="LANMACAddress">02:00:00:00:00:01</div> 
+					</td>
+				</tr>
+			</table>
+			</td>
+		</tr>
+    </tbody>
+    <!-- ---------------------------------------------------------------- -->
+
+	<tbody id="disp_bridge_lan">
+		<tr>
+			<th>LAN</th>
+			<td>
+			<form method="POST" name="info_state_bridge">
+			<table>
+				<tr>
+					<th>IPアドレス取得方法</th>
+					<td>
+						<div name="InternetIPAddress">v6プラスを使用する</div> 
+					</td>
+				</tr>
+			  
+				<!-- ---------------------------------------- -->
+				
+				<input type="hidden" value="" name="wan_action">
+				<!-- ---------------------------------------- -->
+			  
+				<tr><td colspan="2"><hr></td></tr>
+				<tr>
+					<th>MACアドレス</th>
+					<td>
+						<div name="InternetIPAddress">02:00:00:00:00:01</div> 
+					</td>
+				</tr>
+			</table>
+			<input type="hidden" name="nosave_session_num" value="111111111">
+			</form>
+			</td>
+		</tr>
+	</tbody>
+    
+<!--  -->
+<!--  -->
+
+	<tbody id="disp_bridge_wb">
+		<tr>
+			<th>WB</th>
+			<td>
+			<table>
+				<tr>
+					<th>SSID</th>
+					<td><div name="WDSSSID" id="WDSSSID"></div></td>
+				</tr>
+				<tbody id="display_wds" style="display:none">
+					<tr>
+						<th>認証方式</th> <!-- AUTH-->
+						<td><div name="WDSAuth" id="WDSAuth"></div></td>
+					</tr>
+					<tr>
+						<th>暗号化</th> <!-- Encry -->
+						<td><div name="WDSEncry" id="WDSEncry"></div></td>
+					</tr>
+					<tr>
+						<td colspan="2"><hr style="margin:0px;"></td>
+					</tr>
+					<tr>
+						<th>無線チャンネル</th> <!-- Channel -->
+						<td><div name="WDSChannel" id="WDSChannel"></div></td>
+					</tr>
+					<tr>
+						<th>MACアドレス</th> <!-- MACAddress -->
+						<td><div name="WDSMACAddress" id="WDSMACAddress"></div></td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+	
+	<tbody id="disp_ipv6">
+		<tr>
+			<th>
+				IPv6
+			</th>
+			<td>
+				<div>
+					<table>
+								<tr>    <th>IPv6接続方法</th>    <td> <div name="IPv6_method">NDプロキシ接続</div>
+    </td></tr>            
+						<tr>
+							<th>IPv6接続状態</th>
+							<td>
+								 <div name="IPv6_status">NDプロキシ</div>
+ 
+							</td>    
+						</tr>
+								<!-- ------------------------------------------------ -->
+								<tr>	<td nowrap="" colspan="2" height="21"><hr></td></tr><tr>      <th>グローバルアドレス</th>      <td> <div name="IPv6_globol_addr"></div>
+      </td></tr> 
+								<tr>      <th>プレフィックス</th>      <td> <div name="IPv6_prefix">2001:db8:0:1::/64</div>
+      </td></tr><tr> <td nowrap="" colspan="2" height="21"><hr></td></tr> 
+								<!-- ------------------------------------------------ -->
+								<tr>    <th>Internet側Link Localアドレス</th>    <td>        <div name="IPv6_eth_link_addr">fe80::ff:fe00:1/64
+</div>
+    </td></tr> 
+								<tr>    <th>IPv6デフォルトゲートウェイ</th>    <td>        <div name="IPv6_default_gw">fe80::ff:fe00:2
+</div>
+    </td></tr>
+								<tr>    <th>DNS1(プライマリー)</th>    <td>        <div name="IPv6_dns_pri">2001:db8:7f01:b::3(自動取得)</div>
+    </td></tr> 
+								<tr>    <th>DNS2(セカンダリー)</th>    <td>    <div name="IPv6_dns_sec">2001:db8:7f01:a::3(自動取得)</div>
+    </td></tr><tr><td nowrap="" colspan="2" height="21"><hr></td></tr> 
+								<!-- ------------------------------------------------ -->
+								<tr>    <th>LAN側Link Localアドレス</th>    <td>        <div name="IPv6_br0_link_addr">fe80::ff:fe00:1/64
+</div>
+    </td></tr> 
+								<tr>        <th>サブネットID</th>        <td> <div name="IPv6_subnet_id">&#48&#48&#48&#49</div>
+        </td></tr> 
+								<tr>      <th>インターフェースID</th>      <td> <div name="IPv6_interface_id">&#48&#50&#48&#48&#58&#48&#48&#102&#102&#58&#102&#101&#48&#48&#58&#48&#48&#48&#49</div>
+      </td></tr> 
+								<!-- ------------------------------------------------ -->
+								<tr>      <td colspan="2" height="21"><hr></td>    </tr><tr>  <th>アドレス配布方法</th>  <td> <div name="IPv6_distribution_method">ステートレスアドレス自動設定で配布</div>
+  </td></tr> 
+								<tr>  <th>アドレス配布状態</th>  <td> <div name="IPv6_distribution_status">配布中</div>
+  </td></tr> 
+					</table>
+				</div>
+			</td>
+		</tr>
+	</tbody>
+
+	<tr>
+		<th>
+			無線(<span class=WLAN11G><!--802.11g-->2.4 GHz</span>)
+		</th>
+		<td>
+		<table>
+			<th>無線状態</th>
+			<td>
+				<!--MAC Access Control-->
+				<div name="WirelessStatus">制限なし</div>
+			</td>
+		  </table>
+			<div id="wlan_tbl">
+		  <table>
+
+			<tr>
+				<td colspan="2"><hr style="margin:0px;"></td>
+			</tr>
+			<tbody id="disp_ssid1">
+				<tr>
+					<th>SSID1</th>
+					<td><div name="SSID1" id="SSID1"></div></td>
+				</tr>
+			</tbody>
+			<tbody id="disp_auth1">
+				<tr>
+					<th>認証方式</th>
+					<td>
+						<div name="AUTH1" id="AUTH1"></div>
+					</td>
+				</tr>
+				<tr>
+					<th>暗号化</th>
+					<td>
+						<div name="ENCRYP1" id="ENCRYP1"></div>
+					</td>
+				</tr>
+			</tbody>
+			<tbody id="disp_info1">
+				<tr>
+					<td colspan="2"><hr style="margin:0px;"></td>
+				</tr>
+			</tbody>
+		  
+			<tbody id="disp_ssid2">
+				<tr>
+					<th>SSID2</th>
+					<td><div name="SSID3" id="SSID3"></div></td>
+				</tr>
+				<tr>
+					<th>認証方式</th>
+					<td>
+						<div name="AUTH3" id="AUTH3"></div>
+					</td>
+				</tr>
+				<tr>
+					<th>暗号化</th>
+					<td>
+						<div name="ENCRYP3" id="ENCRYP3"></div>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="2"><hr style="margin:0px;"></td>
+				</tr>
+			</tbody>
+			
+			<tbody id="disp_wst_ssid2">
+				<tr>	<!-- transfer SSID 2 -->
+					<th>SSID2</th>
+					<td><div name="WST_SSID2" id="WST_SSID2"></div></td>
+				</tr>
+				<tr>
+					<th>認証方式</th>
+					<td>
+						<div name="WST_AUTH2" id="WST_AUTH2"></div>
+					</td>
+				</tr>
+				<tr>
+					<th>暗号化</th>
+					<td>
+						<div name="WST_ENCRYP2" id="WST_ENCRYP2"></div>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="2"><hr style="margin:0px;"></td>
+				</tr>
+			</tbody>
+			
+			<tbody id="disp_wst_ssid3">
+				<tr>	<!-- transfer SSID 3 -->
+					<th>SSID3</th>
+					<td><div name="WST_SSID3" id="WST_SSID3"></div></td>
+				</tr>
+				<tr>
+					<th>認証方式</th>
+					<td>
+						<div name="WST_AUTH3" id="WST_AUTH3"></div>
+					</td>
+				</tr>
+				<tr>
+					<th>暗号化</th>
+					<td>
+						<div name="WST_ENCRYP3" id="WST_ENCRYP3"></div>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="2"><hr style="margin:0px;"></td>
+				</tr>
+			</tbody>
+			
+			<tbody id="disp_wst_ssid4">
+				<tr>	<!-- transfer SSID 4 -->
+					<th>SSID4</th>
+					<td><div name="WST_SSID4" id="WST_SSID4"></div></td>
+				</tr>
+				<tr>
+					<th>認証方式</th>
+					<td>
+						<div name="WST_AUTH4" id="WST_AUTH4"></div>
+					</td>
+				</tr>
+				<tr>
+					<th>暗号化</th>
+					<td>
+						<div name="WST_ENCRYP4" id="WST_ENCRYP4"></div>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="2"><hr style="margin:0px;"></td>
+				</tr>
+			</tbody>
+
+			<tr>
+				<th>ANY接続</th>
+				<td>
+				<div name="WIFIHideSSID1" id="WIFIHideSSID1"></div></td>
+			</tr>
+			<tr>
+				<th>プライバシーセパレーター</th>
+				<td>
+				<div name="WIFINoForwardingBTNBSSID">使用しない</div></td>
+			</tr>
+			<tr>
+				<td colspan="2"><hr style="margin:0px;"></td>
+			</tr>
+			<tr>
+				<th>無線チャンネル</th>
+				<td>
+				<div name="WirelessChannel" id="WirelessChannel"></div></td>
+			</tr>
+			<tr>
+				<th>倍速モード</th>
+				<td><div name="WirelessHTBW" id="WirelessHTBW"></div></td>
+			</tr>
+			<tr>
+				<th>MACアドレス</th>
+				<td><div name="WirelessMACAddress" id="WirelessMACAddress"></div></td>
+			</tr>
+			</table>
+			</div>
+		</td>
+	</tr>
+
+	<tr>
+		<th>
+			無線(<span class=WLAN11A><!--802.11a-->5 GHz</span>)
+		</th>
+		<td>
+		<table>
+			<th>無線状態</th>
+			<td>
+				<!--MAC Access Control-->
+				<div name="WirelessStatus_5g">使用しない</div>
+			</td>
+       </table>
+			
+</div></td></tr></table>
+</body>
+</html>

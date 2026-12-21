@@ -1,0 +1,167 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ルーターに接続",
+        "description": "Buffalo AirStation のアドレスと管理者のユーザー名・パスワードを入力してください。この連携は状態ページを読み取るだけで、設定は一切変更しません。",
+        "data": {
+          "host": "ホスト",
+          "username": "ユーザー名",
+          "password": "パスワード"
+        },
+        "data_description": {
+          "host": "ルーターのIPアドレス（初期値は 192.168.11.1）。",
+          "password": "Home Assistant の設定エントリーに保存されます。"
+        }
+      },
+      "reauth_confirm": {
+        "title": "パスワードの再入力",
+        "description": "保存されているパスワードがルーターに拒否されました。現在の管理者パスワードを入力してください。",
+        "data": {
+          "password": "パスワード"
+        },
+        "data_description": {
+          "password": "Home Assistant の設定エントリーに保存されます。"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "ルーターに接続できません。アドレスと、Home Assistant がルーターのネットワークにあることを確認してください。",
+      "invalid_auth": "ログインが拒否されました。ユーザー名とパスワードを確認し、他の人がルーターの設定画面にログインしていないことを確認してください。",
+      "cannot_identify": "接続できましたが、状態ページからルーターのMACアドレスを読み取れませんでした。",
+      "unknown": "予期しないエラーが発生しました。詳細は Home Assistant のログを確認してください。"
+    },
+    "abort": {
+      "already_configured": "このルーターはすでに設定されています。",
+      "reauth_successful": "パスワードを更新しました。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "取得設定",
+        "data": {
+          "scan_interval": "取得間隔（秒）",
+          "keep_session": "ルーターのセッションを維持する"
+        },
+        "data_description": {
+          "scan_interval": "60〜3600秒。ルーターはリクエストの間隔を空ける必要があるため、1回の取得に約15秒かかります。",
+          "keep_session": "オフ：取得のたびにログアウトし、ルーターの設定画面を使えるようにします。オン：セッションを使い続けます（設定画面にログインできなくなることがあります）。"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "connection_method": {
+        "name": "接続方式"
+      },
+      "internet_status": {
+        "name": "インターネット接続状態",
+        "state": {
+          "connected": "通信中",
+          "disconnected": "切断",
+          "other": "その他"
+        }
+      },
+      "ipv4_address": {
+        "name": "IPv4アドレス"
+      },
+      "available_ports": {
+        "name": "利用可能ポート数"
+      },
+      "wan_link": {
+        "name": "有線リンク（Internet側）"
+      },
+      "ipv6_status": {
+        "name": "IPv6接続状態"
+      },
+      "ipv6_address": {
+        "name": "IPv6アドレス"
+      },
+      "firmware": {
+        "name": "ファームウェア"
+      },
+      "dhcp_leases": {
+        "name": "DHCPリース数"
+      },
+      "last_log_event": {
+        "name": "最新のログ"
+      },
+      "connected_devices": {
+        "name": "接続中の機器数"
+      },
+      "wan_packets_sent": {
+        "name": "インターネット側 送信パケット数"
+      },
+      "wan_packets_received": {
+        "name": "インターネット側 受信パケット数"
+      },
+      "wan_tx_errors": {
+        "name": "インターネット側 送信エラー"
+      },
+      "wan_rx_errors": {
+        "name": "インターネット側 受信エラー"
+      },
+      "lan_packets_sent": {
+        "name": "LAN側有線 送信パケット数"
+      },
+      "lan_packets_received": {
+        "name": "LAN側有線 受信パケット数"
+      },
+      "lan_tx_errors": {
+        "name": "LAN側有線 送信エラー"
+      },
+      "lan_rx_errors": {
+        "name": "LAN側有線 受信エラー"
+      },
+      "wifi_2g_packets_sent": {
+        "name": "無線 2.4 GHz 送信パケット数"
+      },
+      "wifi_2g_packets_received": {
+        "name": "無線 2.4 GHz 受信パケット数"
+      },
+      "wifi_2g_tx_errors": {
+        "name": "無線 2.4 GHz 送信エラー"
+      },
+      "wifi_2g_rx_errors": {
+        "name": "無線 2.4 GHz 受信エラー"
+      },
+      "wifi_5g_packets_sent": {
+        "name": "無線 5 GHz 送信パケット数"
+      },
+      "wifi_5g_packets_received": {
+        "name": "無線 5 GHz 受信パケット数"
+      },
+      "wifi_5g_tx_errors": {
+        "name": "無線 5 GHz 送信エラー"
+      },
+      "wifi_5g_rx_errors": {
+        "name": "無線 5 GHz 受信エラー"
+      },
+      "guest_packets_sent": {
+        "name": "ゲストポート 送信パケット数"
+      },
+      "guest_packets_received": {
+        "name": "ゲストポート 受信パケット数"
+      },
+      "guest_tx_errors": {
+        "name": "ゲストポート 送信エラー"
+      },
+      "guest_rx_errors": {
+        "name": "ゲストポート 受信エラー"
+      }
+    },
+    "binary_sensor": {
+      "internet": {
+        "name": "インターネット"
+      },
+      "wifi_2g": {
+        "name": "無線 2.4 GHz"
+      },
+      "wifi_5g": {
+        "name": "無線 5 GHz"
+      }
+    }
+  }
+}

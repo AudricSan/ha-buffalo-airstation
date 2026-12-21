@@ -1,0 +1,12 @@
+{
+  "domain": "buffalo_airstation",
+  "name": "Buffalo AirStation",
+  "codeowners": ["@AudricSan"],
+  "config_flow": true,
+  "documentation": "https://github.com/AudricSan/ha-buffalo-airstation",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/AudricSan/ha-buffalo-airstation/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

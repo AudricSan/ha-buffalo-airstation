@@ -1,0 +1,120 @@
+# Buffalo AirStation for Home Assistant
+
+A **read-only** Home Assistant integration for the Buffalo AirStation **WSR-1166DHPL2** router
+(firmware 2.07, Japanese web interface). The router has no API, so the integration logs in to the
+web interface the way a browser does and reads the status pages.
+
+It never changes a router setting: there is no reboot, WPS, Wi-Fi or any other switch or button.
+
+> Status: 0.1.0, written from captured pages and not yet confirmed against a live router.
+> See "Known limits" below.
+
+## Features
+
+- Internet (MAP-E / v6 Plus) status, IPv4 address and the number of available ports.
+- WAN link speed, IPv6 status and address.
+- Packet and error counters for the Internet, wired LAN, 2.4 GHz and 5 GHz interfaces.
+- DHCP lease count and the latest log line.
+- Number of connected devices and optional per-device presence trackers.
+- Event `buffalo_airstation_wan_event` when a new `SYSTEM`, `PPPOE` or `MAP-E` log line appears.
+- English, French and Japanese translations.
+
+## Installation
+
+### With HACS (custom repository)
+
+1. In the HACS marketplace, open the three-dot menu and choose **Custom repositories**.
+2. Add `https://github.com/AudricSan/ha-buffalo-airstation` with the type **Integration**.
+3. Install **Buffalo AirStation** and restart Home Assistant.
+
+### Manually
+
+Copy `custom_components/buffalo_airstation` into the `custom_components` folder of your Home
+Assistant configuration and restart.
+
+## Configuration
+
+**Settings > Devices & services > Add integration > Buffalo AirStation**
+
+| Field    | Default        | Description                                  |
+| -------- | -------------- | -------------------------------------------- |
+| Host     | `192.168.11.1` | IP address of the router                     |
+| Username | `admin`        | Administrator account of the web interface   |
+| Password |                | Administrator password                       |
+
+The router is identified by its LAN MAC address, so adding it twice is refused.
+
+### Options
+
+| Option                          | Default | Description                                                                                                  |
+| ------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------ |
+| Polling interval                | 300 s   | 60 to 3600 seconds. A poll takes about 15 seconds: the router needs a pause between requests.                |
+| Keep the router session open    | off     | Off: log out after every poll so you can still use the web interface. On: reuse one session between polls. |
+
+The router allows few concurrent sessions and ties a session to the client IP address. With the
+default (log out after each poll) you can use the router's web interface normally between polls.
+
+## Entities
+
+One device (manufacturer BUFFALO, model and firmware read from the router).
+
+**Sensors**
+
+| Entity                                   | Notes                                                           |
+| ---------------------------------------- | --------------------------------------------------------------- |
+| Connection method                        | Raw text, for example `v6プラスを使用する`                      |
+| Internet status                          | `connected` / `disconnected` / `other`, raw text in attributes  |
+| IPv4 address                             | MAP-E address                                                   |
+| Available ports                          | Count; the ranges are in the `port_ranges` attribute            |
+| WAN link                                 | Wired link speed and duplex                                     |
+| IPv6 status                              | Method in the attributes                                        |
+| IPv6 address                             | Disabled by default; prefix and DNS in the attributes           |
+| Firmware                                 | Diagnostic                                                      |
+| Packets sent / received                  | Per interface (Internet, LAN, 2.4 GHz, 5 GHz, guest if enabled) |
+| Transmit / receive errors                | Per interface, diagnostic                                       |
+| DHCP leases                              | Count; `auto` and `manual` counts in the attributes             |
+| Last log event                           | Message (255 characters max); `time` and `type` in attributes   |
+| Connected devices                        | From the router's device list, when available                   |
+
+**Binary sensors**: Internet (connectivity), Wi-Fi 2.4 GHz, Wi-Fi 5 GHz (channel and bandwidth in
+the attributes).
+
+**Device trackers**: one per device listed by the router. They are all **disabled by default**;
+enable the ones you want in the entity registry. DHCP leases alone do not create trackers because
+a lease does not tell whether the device is present.
+
+### Event
+
+`buffalo_airstation_wan_event` carries `entry_id`, `time`, `type` and `message`. Log times are the
+router's local time. Nothing is fired on the first poll after startup, only for new lines.
+
+## Privacy
+
+- The integration is read-only and talks only to your router on the local network.
+- The username and password are stored in the Home Assistant config entry, like for any
+  integration with credentials. They are never written to logs.
+- Diagnostics redact the credentials, host, MAC addresses, IP addresses and names.
+- At DEBUG level the integration logs only the JSON key names of the first device entry, never
+  full responses.
+
+## Known limits
+
+- Only the WSR-1166DHPL2 with firmware 2.07 was studied. Other models or firmware may differ.
+- The field names of the router's device list (`GetDeviceControl`) were not known when this was
+  written; they are detected by value (MAC and IPv4 shapes). If device trackers stay empty, enable
+  debug logging for `custom_components.buffalo_airstation` and open an issue with the key names.
+- The router's pages are Japanese; status texts are matched against Japanese wording.
+
+## Development
+
+```
+python -m pip install -r requirements_test.txt
+python -m pytest tests -q
+```
+
+The tests run without Home Assistant, against anonymized copies of the router's pages
+(`tests/fixtures`).
+
+## License
+
+MIT
