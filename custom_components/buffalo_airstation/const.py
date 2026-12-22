@@ -20,8 +20,11 @@ DEFAULT_KEEP_SESSION = False
 # when it is hammered.
 REQUEST_DELAY = 1.0
 REQUEST_TIMEOUT = 15
+# The device list (GetDeviceControl) takes about 28 s on a WSR-1166DHPL2.
+DEVICE_LIST_TIMEOUT = 60
 
 EVENT_WAN = f"{DOMAIN}_wan_event"
+EVENT_LOG = f"{DOMAIN}_log_event"
 
 # Packet counter interfaces, in display order (matches packet.html rows).
 INTERFACES = ("wan", "lan", "wifi_2g", "wifi_5g", "guest")

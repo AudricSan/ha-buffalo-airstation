@@ -91,6 +91,12 @@
       "connected_devices": {
         "name": "Connected devices"
       },
+      "wifi_devices": {
+        "name": "Wi-Fi devices"
+      },
+      "wired_devices": {
+        "name": "Wired devices"
+      },
       "wan_packets_sent": {
         "name": "Internet packets sent"
       },
@@ -161,6 +167,9 @@
       },
       "wifi_5g": {
         "name": "Wi-Fi 5 GHz"
+      },
+      "weak_wifi": {
+        "name": "Weak Wi-Fi"
       }
     }
   }

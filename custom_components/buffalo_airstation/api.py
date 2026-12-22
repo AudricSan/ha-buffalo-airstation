@@ -17,7 +17,7 @@ from urllib.parse import quote
 
 import aiohttp
 
-from .const import REQUEST_DELAY, REQUEST_TIMEOUT
+from .const import DEVICE_LIST_TIMEOUT, REQUEST_DELAY, REQUEST_TIMEOUT
 from .parsers import (
     DeviceEntry,
     InfoData,
@@ -126,6 +126,7 @@ class BuffaloClient:
         *,
         data: dict[str, str] | None = None,
         referer: str | None = None,
+        timeout: float | None = None,
     ) -> str:
         await self._pause()
         url = f"http://{self._host}/{path.lstrip('/')}"
@@ -134,7 +135,7 @@ class BuffaloClient:
             headers["Referer"] = f"http://{self._host}/{referer}"
         method = "POST" if data is not None else "GET"
         try:
-            async with asyncio.timeout(REQUEST_TIMEOUT):
+            async with asyncio.timeout(timeout or REQUEST_TIMEOUT):
                 async with self._session.request(
                     method, url, data=data, headers=headers
                 ) as response:
@@ -197,15 +198,15 @@ class BuffaloClient:
         async with self._lock:
             await self._logout()
 
-    async def _get(self, path: str) -> str:
+    async def _get(self, path: str, *, timeout: float | None = None) -> str:
         """GET a data page, logging in again once if the session was lost."""
         if not self._logged_in:
             await self._login()
-        page = await self._request(path, referer=DATA_REFERER)
+        page = await self._request(path, referer=DATA_REFERER, timeout=timeout)
         if is_session_lost(page):
             _LOGGER.debug("Session lost, logging in again")
             await self._login()
-            page = await self._request(path, referer=DATA_REFERER)
+            page = await self._request(path, referer=DATA_REFERER, timeout=timeout)
             if is_session_lost(page):
                 raise BuffaloSessionError("Session lost and re-login did not help")
         return page
@@ -214,7 +215,10 @@ class BuffaloClient:
         if category not in READ_CATEGORIES or _FORBIDDEN_CATEGORY.search(category):
             raise ValueError(f"Category not allowed: {category}")
         stamp = quote(js_date_string(self._now()))
-        return await self._get(f"Ajax_get_value.html&action={category}?timestampt={stamp}")
+        timeout = DEVICE_LIST_TIMEOUT if category == "GetDeviceControl" else None
+        return await self._get(
+            f"Ajax_get_value.html&action={category}?timestampt={stamp}", timeout=timeout
+        )
 
     # -- public ------------------------------------------------------------
 

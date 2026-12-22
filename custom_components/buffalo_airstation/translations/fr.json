@@ -91,6 +91,12 @@
       "connected_devices": {
         "name": "Appareils connectés"
       },
+      "wifi_devices": {
+        "name": "Appareils en Wi-Fi"
+      },
+      "wired_devices": {
+        "name": "Appareils filaires"
+      },
       "wan_packets_sent": {
         "name": "Paquets envoyés Internet"
       },
@@ -161,6 +167,9 @@
       },
       "wifi_5g": {
         "name": "Wi-Fi 5 GHz"
+      },
+      "weak_wifi": {
+        "name": "Réseau Wi-Fi faible"
       }
     }
   }

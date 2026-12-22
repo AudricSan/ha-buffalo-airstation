@@ -20,6 +20,7 @@ from homeassistant.helpers.typing import StateType
 from .api import BuffaloData
 from .const import INTERFACES
 from .coordinator import BuffaloConfigEntry, BuffaloCoordinator
+from .derived import count_alive_by_connection, ipv6_attributes
 from .entity import BuffaloEntity
 from .parsers import (
     INTERNET_CONNECTED,
@@ -104,7 +105,7 @@ STATIC_SENSORS: tuple[BuffaloSensorDescription, ...] = (
         key="ipv6_status",
         translation_key="ipv6_status",
         value_fn=lambda d: d.info.ipv6_status,
-        attrs_fn=lambda d: {"method": d.info.ipv6_method},
+        attrs_fn=lambda d: ipv6_attributes(d.info),
     ),
     BuffaloSensorDescription(
         key="ipv6_address",
@@ -122,6 +123,7 @@ STATIC_SENSORS: tuple[BuffaloSensorDescription, ...] = (
         translation_key="firmware",
         entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=lambda d: d.info.firmware,
+        attrs_fn=lambda d: {"operation_mode": d.info.operation_mode},
     ),
     BuffaloSensorDescription(
         key="dhcp_leases",
@@ -146,6 +148,18 @@ STATIC_SENSORS: tuple[BuffaloSensorDescription, ...] = (
         translation_key="connected_devices",
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=_count_alive,
+    ),
+    BuffaloSensorDescription(
+        key="wifi_devices",
+        translation_key="wifi_devices",
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda d: count_alive_by_connection(d, "wifi"),
+    ),
+    BuffaloSensorDescription(
+        key="wired_devices",
+        translation_key="wired_devices",
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda d: count_alive_by_connection(d, "wired"),
     ),
 )
 

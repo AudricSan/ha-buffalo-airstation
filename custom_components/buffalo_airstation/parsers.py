@@ -407,6 +407,7 @@ def parse_dhcp_leases(page: str) -> list[LeaseEntry]:
 # --------------------------------------------------------------------------
 
 WAN_EVENT_TYPES = frozenset({"SYSTEM", "PPPOE", "MAP-E", "MAPE", "MAP_E"})
+LOG_EVENT_TYPES = frozenset({"AUTH", "WIRELESS"})
 
 
 @dataclass(frozen=True)
@@ -479,6 +480,11 @@ def is_wan_event(entry: LogEntry) -> bool:
     return entry.type.upper() in WAN_EVENT_TYPES
 
 
+def is_log_event(entry: LogEntry) -> bool:
+    """True for log types worth an event: Wi-Fi key handshakes (AUTH) and Wi-Fi association (WIRELESS)."""
+    return entry.type.upper() in LOG_EVENT_TYPES
+
+
 # --------------------------------------------------------------------------
 # JSON (Ajax_get_value.html)
 # --------------------------------------------------------------------------
@@ -511,6 +517,23 @@ class DeviceEntry:
     alive: bool | None = None
     wireless: str | None = None
     extra: dict[str, str] = field(default_factory=dict)
+    upload_bps: int | None = None
+    download_bps: int | None = None
+    connection: str | None = None  # "wifi", "wired" or None
+
+
+_RATE_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*([kmg]?)bps\s*$", re.IGNORECASE)
+_RATE_MULT = {"": 1, "k": 1_000, "m": 1_000_000, "g": 1_000_000_000}
+
+
+def parse_rate(text: str | None) -> int | None:
+    """Parse a rate such as ``1.5Mbps`` into bit/s (None if unparseable)."""
+    if not text:
+        return None
+    match = _RATE_RE.match(text)
+    if match is None:
+        return None
+    return round(float(match.group(1)) * _RATE_MULT[match.group(2).lower()])
 
 
 _NAME_KEYS = (
@@ -573,7 +596,20 @@ def _device_from_dict(entry: dict[str, Any]) -> DeviceEntry | None:
         for k in ("type", "ct_preset", "ct_unvisible")
         if k in flat
     }
-    return DeviceEntry(mac, ip, name, alive, flat.get("wireless"), extra)
+    connection = None
+    if "wireless" in flat:
+        connection = "wifi" if flat["wireless"].lower() in _TRUE else "wired"
+    return DeviceEntry(
+        mac,
+        ip,
+        name,
+        alive,
+        flat.get("wireless"),
+        extra,
+        parse_rate(flat.get("up")),
+        parse_rate(flat.get("down")),
+        connection,
+    )
 
 
 def parse_device_control(text: str | None) -> tuple[list[DeviceEntry], list[str]]:
@@ -612,16 +648,34 @@ def parse_device_control(text: str | None) -> tuple[list[DeviceEntry], list[str]
 
 @dataclass
 class WlanInfo:
-    """Radio parameters from GetWlanSystemInfo (SSIDs are deliberately dropped)."""
+    """Radio parameters from GetWlanSystemInfo (SSID names are deliberately dropped)."""
 
     channel_2g: int | None = None
     channel_5g: int | None = None
     bandwidth_2g: str | None = None
     bandwidth_5g: str | None = None
+    security_2g: str | None = None
+    security_5g: str | None = None
+    ssid2_security_2g: str | None = None
+    ssid2_security_5g: str | None = None
+    channel_auto_2g: bool | None = None
+    channel_auto_5g: bool | None = None
+
+    @property
+    def weak(self) -> bool:
+        """True if a main SSID security is WEP or NONE (unknown ones are ignored).
+
+        SSID2 is ignored: we cannot tell whether it is broadcast, so its
+        encryption is only exposed as an attribute.
+        """
+        for value in (self.security_2g, self.security_5g):
+            if value is not None and ("WEP" in value.upper() or "NONE" in value.upper()):
+                return True
+        return False
 
 
 def parse_wlan_system_info(text: str | None) -> WlanInfo | None:
-    """Parse GetWlanSystemInfo (channel and bandwidth only)."""
+    """Parse GetWlanSystemInfo (channel, bandwidth, security; never SSID names)."""
     data = load_json(text)
     if not isinstance(data, dict):
         return None
@@ -633,11 +687,30 @@ def parse_wlan_system_info(text: str | None) -> WlanInfo | None:
             return None
         return clean_text(str(value)) or None
 
+    def _security(suffix: str) -> str | None:
+        parts = [v for v in (_text(f"auth1{suffix}"), _text(f"encryp1{suffix}")) if v]
+        return "/".join(parts) or None
+
+    def _ssid2_security(suffix: str) -> str | None:
+        if not _text(f"ssid2{suffix}"):
+            return None
+        return _text(f"encryp2{suffix}")
+
+    def _auto(key: str) -> bool | None:
+        number = _to_int(_text(key))
+        return None if number is None else number != 0
+
     return WlanInfo(
         _to_int(_text("ch")),
         _to_int(_text("ch_5g")),
         _text("bw"),
         _text("bw_5g"),
+        _security(""),
+        _security("_5g"),
+        _ssid2_security(""),
+        _ssid2_security("_5g"),
+        _auto("ch_auto"),
+        _auto("ch_auto_5g"),
     )
 
 

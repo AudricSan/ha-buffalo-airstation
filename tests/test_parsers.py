@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
@@ -243,6 +244,34 @@ def test_select_new_log_entries_same_second_and_duplicates() -> None:
     assert isinstance(seen, Counter)
 
 
+def test_log_event_selects_only_wifi_lines(fixture_text) -> None:
+    logs = p.parse_log(fixture_text("log_disp_wireless.html"))
+    assert len(logs) == 4
+    selected = [e for e in logs if p.is_log_event(e)]
+    assert sorted(e.type for e in selected) == ["AUTH", "WIRELESS", "WIRELESS"]
+    shape = re.compile(
+        r"^wlan\d+ (set key done in WPA2PSK|had associated successfully|had disassociated): "
+        r"([0-9A-F]{2}:){5}[0-9A-F]{2}$",
+        re.IGNORECASE,
+    )
+    for entry in selected:
+        assert shape.match(entry.message), entry.message
+
+
+def test_is_log_event_types() -> None:
+    assert p.is_log_event(_entry("t", "AUTH"))
+    assert p.is_log_event(_entry("t", "wireless"))
+    assert not p.is_log_event(_entry("t", "DHCPS"))
+    assert not p.is_log_event(_entry("t", "NTP"))
+    assert not p.is_log_event(_entry("t", "SYSTEM"))
+
+
+def test_log_events_first_call_is_baseline() -> None:
+    entries = [_entry("2026/12/22 10:00:00", "AUTH"), _entry("2026/12/22 09:00:00", "WIRELESS")]
+    new, _, _ = p.select_new_log_entries(entries, None, None)
+    assert [e for e in new if p.is_log_event(e)] == []
+
+
 def test_select_new_log_entries_empty_keeps_state() -> None:
     new, last, seen = p.select_new_log_entries([], "2026/12/22 10:00:00", Counter())
     assert new == [] and last == "2026/12/22 10:00:00"
@@ -290,7 +319,10 @@ def test_parse_device_control_defensive() -> None:
 
 def test_parse_wlan_system_info(fixture_text) -> None:
     info = p.parse_wlan_system_info(fixture_text("wlan_system_info.json"))
-    assert info == p.WlanInfo(6, 36, "20 MHz", "80 MHz")
+    assert info == p.WlanInfo(6, 36, "20 MHz", "80 MHz", channel_auto_2g=True, channel_auto_5g=True)
+    assert info.security_2g is None and info.security_5g is None
+    assert info.ssid2_security_2g is None and info.ssid2_security_5g is None
+    assert info.weak is False
     assert not hasattr(info, "ssid1")
     assert p.parse_wlan_system_info("nope") is None
 
@@ -314,3 +346,56 @@ def test_scrub_sensitive() -> None:
     assert "192.168" not in out["logs"][0]["message"] and "02:00" not in out["logs"][0]["message"]
     assert "2001:db8" not in out["v6"]
     assert out["empty"] is None
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("0bps", 0),
+        ("800Kbps", 800_000),
+        ("1.5Mbps", 1_500_000),
+        ("1.5 mbps", 1_500_000),
+        ("2Gbps", 2_000_000_000),
+        ("", None),
+        ("-", None),
+        (None, None),
+    ],
+)
+def test_parse_rate(text, expected) -> None:
+    assert p.parse_rate(text) == expected
+
+
+def test_device_rates_and_connection(fixture_text) -> None:
+    devices, _ = p.parse_device_control(fixture_text("device_control_real.json"))
+    assert [d.connection for d in devices] == ["wifi", "wired", "wifi"]
+    assert devices[1].download_bps == 1_500_000
+    assert devices[1].upload_bps == 20_000
+    assert devices[2].upload_bps is None and devices[2].download_bps is None
+
+
+def test_parse_wlan_security_ssid2(fixture_text) -> None:
+    info = p.parse_wlan_system_info(fixture_text("wlan_system_info_ssid2.json"))
+    assert info.security_2g == "WPA2-PSK/AES"
+    assert info.security_5g == "WPA2-PSK/AES"
+    assert info.ssid2_security_2g == "WEP64"
+    assert info.ssid2_security_5g == "WEP64"
+    assert info.weak is False  # SSID2 broadcast status unknown: ignored
+    assert "ssid" not in repr(info).lower().replace("ssid2_security", "")
+
+
+def test_parse_wlan_security_edge_cases() -> None:
+    import json
+
+    def parse(**kw):
+        return p.parse_wlan_system_info(json.dumps(kw))
+
+    assert parse(auth1="WPA2-PSK").security_2g == "WPA2-PSK"
+    assert parse(encryp1_5g="AES").security_5g == "AES"
+    assert parse(ssid2="", encryp2="WEP64").ssid2_security_2g is None
+    assert parse(ssid2="x", encryp2="WEP64").weak is False
+    assert parse(ssid2="", encryp2="WEP64").weak is False
+    assert parse(auth1="WPA2-PSK", encryp1="AES", ssid2="x", encryp2="AES").weak is False
+    assert parse(auth1="OPEN", encryp1="NONE").weak is True
+    assert parse(ch_auto=0, ch_auto_5g=1).channel_auto_2g is False
+    assert parse(ch_auto=0, ch_auto_5g=1).channel_auto_5g is True
+    assert parse(ch=1).channel_auto_2g is None

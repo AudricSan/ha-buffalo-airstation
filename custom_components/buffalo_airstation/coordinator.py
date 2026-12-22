@@ -18,11 +18,12 @@ from .const import (
     DEFAULT_KEEP_SESSION,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
+    EVENT_LOG,
     EVENT_WAN,
     MAX_SCAN_INTERVAL,
     MIN_SCAN_INTERVAL,
 )
-from .parsers import is_wan_event, select_new_log_entries
+from .parsers import is_log_event, is_wan_event, select_new_log_entries
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -52,6 +53,7 @@ class BuffaloCoordinator(DataUpdateCoordinator[BuffaloData]):
         )
         self.client = client
         self.keep_session: bool = entry.options.get(CONF_KEEP_SESSION, DEFAULT_KEEP_SESSION)
+        self.router_device_id: str | None = None
         self._auth_failures = 0
         self._last_log_time: str | None = None
         self._seen_log: Counter[tuple[str, str, str]] = Counter()
@@ -72,11 +74,15 @@ class BuffaloCoordinator(DataUpdateCoordinator[BuffaloData]):
         except BuffaloError as err:
             raise UpdateFailed(str(err)) from err
         self._auth_failures = 0
-        self._fire_wan_events(data)
+        self._fire_log_events(data)
         return data
 
-    def _fire_wan_events(self, data: BuffaloData) -> None:
-        """Fire an event for each new SYSTEM / PPPOE / MAP-E log line."""
+    def _fire_log_events(self, data: BuffaloData) -> None:
+        """Fire an event for each new log line.
+
+        SYSTEM / PPPOE / MAP-E lines fire EVENT_WAN; AUTH / WIRELESS
+        lines fire EVENT_LOG.
+        """
         if data.logs is None:
             return
         new, self._last_log_time, self._seen_log = select_new_log_entries(
@@ -84,15 +90,20 @@ class BuffaloCoordinator(DataUpdateCoordinator[BuffaloData]):
         )
         for entry in new:
             if is_wan_event(entry):
-                self.hass.bus.async_fire(
-                    EVENT_WAN,
-                    {
-                        "entry_id": self.config_entry.entry_id,
-                        "time": entry.time,
-                        "type": entry.type,
-                        "message": entry.message,
-                    },
-                )
+                event = EVENT_WAN
+            elif is_log_event(entry):
+                event = EVENT_LOG
+            else:
+                continue
+            self.hass.bus.async_fire(
+                event,
+                {
+                    "entry_id": self.config_entry.entry_id,
+                    "time": entry.time,
+                    "type": entry.type,
+                    "message": entry.message,
+                },
+            )
 
     async def async_shutdown(self) -> None:
         """Close the router session, then stop polling."""

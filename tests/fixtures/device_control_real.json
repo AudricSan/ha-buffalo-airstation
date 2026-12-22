@@ -1,0 +1,5 @@
+{"DEVICE":[
+{"MAC":"02:00:00:00:00:01","IP":"192.168.11.6","NAME":"salon-tv","IMAGE":"unknown","DISCONNECT":false,"WIRELESS":true,"CONFIG":false,"PARENTAL":false,"WWW":"0","WOL":false,"UP":"0bps","DOWN":"0bps","QOS":0,"ALIVE":true,"CT_ALLOW":0,"CT_PRESET":-2,"CT_REMMIN":0},
+{"MAC":"02:00:00:00:00:02","IP":"192.168.11.7","NAME":"bureau-pc","IMAGE":"unknown","DISCONNECT":false,"WIRELESS":false,"CONFIG":false,"PARENTAL":false,"WWW":"0","WOL":false,"UP":"20Kbps","DOWN":"1.5Mbps","QOS":0,"ALIVE":false,"CT_ALLOW":0,"CT_PRESET":-2,"CT_REMMIN":0},
+{"MAC":"02:00:00:00:00:03","IP":"192.168.11.8","NAME":"telephone","IMAGE":"unknown","DISCONNECT":false,"WIRELESS":true,"CONFIG":false,"PARENTAL":false,"WWW":"0","WOL":false,"QOS":0,"ALIVE":true,"CT_ALLOW":0,"CT_PRESET":-2,"CT_REMMIN":0}
+]}

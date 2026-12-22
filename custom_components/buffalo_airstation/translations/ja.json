@@ -91,6 +91,12 @@
       "connected_devices": {
         "name": "接続中の機器数"
       },
+      "wifi_devices": {
+        "name": "Wi-Fi接続機器"
+      },
+      "wired_devices": {
+        "name": "有線接続機器"
+      },
       "wan_packets_sent": {
         "name": "インターネット側 送信パケット数"
       },
@@ -161,6 +167,9 @@
       },
       "wifi_5g": {
         "name": "無線 5 GHz"
+      },
+      "weak_wifi": {
+        "name": "脆弱なWi-Fi"
       }
     }
   }

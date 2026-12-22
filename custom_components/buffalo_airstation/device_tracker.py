@@ -7,14 +7,16 @@ are disabled by default.
 
 from __future__ import annotations
 
+from typing import Any
+
 from homeassistant.components.device_tracker import ScannerEntity, SourceType
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
 from .coordinator import BuffaloConfigEntry, BuffaloCoordinator
+from .derived import tracker_attributes
 from .parsers import DeviceEntry
 
 PARALLEL_UPDATES = 0
@@ -58,7 +60,7 @@ class BuffaloTracker(CoordinatorEntity[BuffaloCoordinator], ScannerEntity):
         # through the MAC connection) and link it to the router.
         self._attr_device_info = DeviceInfo(
             connections={(CONNECTION_NETWORK_MAC, device.mac.lower())},
-            via_device=(DOMAIN, coordinator.router_id),
+            via_device_id=coordinator.router_device_id,
             **({"name": device.name} if device.name else {}),
         )
 
@@ -97,3 +99,8 @@ class BuffaloTracker(CoordinatorEntity[BuffaloCoordinator], ScannerEntity):
         """Return the host name."""
         device = self._device()
         return device.name if device else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Return the client's rates and connection kind."""
+        return tracker_attributes(self._device())

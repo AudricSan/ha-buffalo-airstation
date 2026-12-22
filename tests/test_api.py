@@ -17,11 +17,14 @@ JST = timezone(timedelta(hours=9))
 
 
 class FakeResponse:
-    def __init__(self, status: int, body: str) -> None:
+    def __init__(self, status: int, body: str, delay: float = 0) -> None:
         self.status = status
         self._body = body.encode("utf-8")
+        self._delay = delay
 
     async def read(self) -> bytes:
+        if self._delay:
+            await asyncio.sleep(self._delay)
         return self._body
 
     async def __aenter__(self) -> FakeResponse:
@@ -42,6 +45,7 @@ class FakeSession:
         self.lost_once: set[str] = set()
         self.fail_with: Exception | None = None
         self.status_for: dict[str, int] = {}
+        self.device_list_delay = 0.0
 
     def request(self, method, url, data=None, headers=None):
         if self.fail_with:
@@ -64,7 +68,9 @@ class FakeSession:
             return FakeResponse(200, self.fixture_text("login_failed.html"))
         if name == "Ajax_get_value.html":
             if "GetDeviceControl" in path:
-                return FakeResponse(200, self.fixture_text("device_control.json"))
+                return FakeResponse(
+                    200, self.fixture_text("device_control.json"), self.device_list_delay
+                )
             return FakeResponse(200, self.fixture_text("wlan_system_info.json"))
         if name in ("info.html", "packet.html", "dhcps_lease.html", "log_disp.html"):
             return FakeResponse(200, self.fixture_text(name))
@@ -191,6 +197,17 @@ def test_secondary_page_http_error_is_tolerated(fixture_text) -> None:
     data = asyncio.run(make_client(session).async_fetch_data(keep_session=False))
     assert data.logs is None
     assert len(data.leases) == 5
+
+
+def test_slow_device_list_gets_its_own_timeout(fixture_text, monkeypatch) -> None:
+    # The WSR-1166DHPL2 takes about 28 s to answer GetDeviceControl, well over
+    # the timeout of the other pages.
+    monkeypatch.setattr(api, "REQUEST_TIMEOUT", 0.05)
+    monkeypatch.setattr(api, "DEVICE_LIST_TIMEOUT", 1)
+    session = FakeSession(fixture_text)
+    session.device_list_delay = 0.2
+    data = asyncio.run(make_client(session).async_fetch_data(keep_session=False))
+    assert len(data.devices) == 3
 
 
 def test_info_page_http_error_fails(fixture_text) -> None:

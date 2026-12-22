@@ -11,11 +11,13 @@ from homeassistant.components.binary_sensor import (
     BinarySensorEntity,
     BinarySensorEntityDescription,
 )
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .api import BuffaloData
 from .coordinator import BuffaloConfigEntry, BuffaloCoordinator
+from .derived import weak_wifi, wifi_attributes
 from .entity import BuffaloEntity
 from .parsers import INTERNET_CONNECTED
 
@@ -47,21 +49,20 @@ BINARY_SENSORS: tuple[BuffaloBinarySensorDescription, ...] = (
         key="wifi_2g",
         translation_key="wifi_2g",
         value_fn=lambda d: d.info.wifi_2g_enabled,
-        attrs_fn=lambda d: {
-            "raw_status": d.info.wifi_2g_status,
-            "channel": d.wlan.channel_2g if d.wlan else None,
-            "bandwidth": d.wlan.bandwidth_2g if d.wlan else None,
-        },
+        attrs_fn=lambda d: wifi_attributes(d, "2g"),
     ),
     BuffaloBinarySensorDescription(
         key="wifi_5g",
         translation_key="wifi_5g",
         value_fn=lambda d: d.info.wifi_5g_enabled,
-        attrs_fn=lambda d: {
-            "raw_status": d.info.wifi_5g_status,
-            "channel": d.wlan.channel_5g if d.wlan else None,
-            "bandwidth": d.wlan.bandwidth_5g if d.wlan else None,
-        },
+        attrs_fn=lambda d: wifi_attributes(d, "5g"),
+    ),
+    BuffaloBinarySensorDescription(
+        key="weak_wifi",
+        translation_key="weak_wifi",
+        device_class=BinarySensorDeviceClass.PROBLEM,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=weak_wifi,
     ),
 )
 
