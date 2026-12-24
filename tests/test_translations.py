@@ -32,12 +32,12 @@ def test_manifest() -> None:
     assert manifest["iot_class"] == "local_polling"
     assert manifest["integration_type"] == "device"
     assert manifest["requirements"] == []
-    assert manifest["version"] == "0.2.0"
+    assert manifest["version"] == "0.2.1"
 
 
 def test_hacs_json() -> None:
     hacs = _load(PACKAGE.parent.parent / "hacs.json")
-    assert hacs["render_readme"] is True and hacs["homeassistant"] == "2026.12.0"
+    assert hacs["country"] == "JP" and hacs["homeassistant"] == "2026.12.0"
 
 
 def test_translations_have_identical_keys() -> None:

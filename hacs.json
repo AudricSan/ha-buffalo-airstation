@@ -1,5 +1,5 @@
 {
   "name": "Buffalo AirStation",
-  "render_readme": true,
+  "country": "JP",
   "homeassistant": "2026.12.0"
 }

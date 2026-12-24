@@ -6,8 +6,8 @@ web interface the way a browser does and reads the status pages.
 
 It never changes a router setting: there is no reboot, WPS, Wi-Fi or any other switch or button.
 
-> Status: 0.1.0, written from captured pages and not yet confirmed against a live router.
-> See "Known limits" below.
+> Runs every day against one real WSR-1166DHPL2. No other model has been tried: see "Known limits"
+> below.
 
 ## Features
 
@@ -22,11 +22,14 @@ It never changes a router setting: there is no reboot, WPS, Wi-Fi or any other s
 
 ## Installation
 
-### With HACS (custom repository)
+### With the Marketplace
 
-1. In the HACS marketplace, open the three-dot menu and choose **Custom repositories**.
-2. Add `https://github.com/AudricSan/ha-buffalo-airstation` with the type **Integration**.
-3. Install **Buffalo AirStation** and restart Home Assistant.
+[![Open the repository in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=AudricSan&repository=ha-buffalo-airstation&category=integration)
+
+1. In **Settings > Marketplace**, select **Add from link** (Home Assistant asks you to connect GitHub
+   the first time).
+2. Enter `https://github.com/AudricSan/ha-buffalo-airstation` and select **Add**.
+3. Open **Buffalo AirStation** in the list and select **Install**.
 
 ### Manually
 
@@ -49,7 +52,7 @@ The router is identified by its LAN MAC address, so adding it twice is refused.
 
 | Option                          | Default | Description                                                                                                  |
 | ------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------ |
-| Polling interval                | 300 s   | 60 to 3600 seconds. A poll takes about 15 seconds: the router needs a pause between requests.                |
+| Polling interval                | 300 s   | 60 to 3600 seconds. A poll can take about 45 seconds: the router is slow to list its devices.                |
 | Keep the router session open    | off     | Off: log out after every poll so you can still use the web interface. On: reuse one session between polls. |
 
 The router allows few concurrent sessions and ties a session to the client IP address. With the
@@ -111,8 +114,8 @@ lines are not sent (too many). Nothing is fired on the first poll either.
 ## Known limits
 
 - Only the WSR-1166DHPL2 with firmware 2.07 was studied. Other models or firmware may differ.
-- The field names of the router's device list (`GetDeviceControl`) were not known when this was
-  written; they are detected by value (MAC and IPv4 shapes). If device trackers stay empty, enable
+- The field names of the router's device list (`GetDeviceControl`) may change with the model; unknown
+  ones are detected by value (MAC and IPv4 shapes). If device trackers stay empty, enable
   debug logging for `custom_components.buffalo_airstation` and open an issue with the key names.
 - SSID2 security is reported, but the integration cannot tell whether SSID2 is broadcast.
 - The router's pages are Japanese; status texts are matched against Japanese wording.

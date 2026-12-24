@@ -45,7 +45,7 @@
           "keep_session": "Garder la session du routeur ouverte"
         },
         "data_description": {
-          "scan_interval": "Entre 60 et 3600 secondes. Chaque interrogation dure environ 15 secondes, car le routeur exige des pauses entre les requêtes.",
+          "scan_interval": "Entre 60 et 3600 secondes. Chaque interrogation peut durer environ 45 secondes, car le routeur est lent à lister ses appareils.",
           "keep_session": "Désactivé : déconnexion après chaque interrogation, pour que l'interface web du routeur reste utilisable. Activé : une seule session est réutilisée (l'interface web peut alors être bloquée)."
         }
       }

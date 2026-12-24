@@ -45,7 +45,7 @@
           "keep_session": "Keep the router session open"
         },
         "data_description": {
-          "scan_interval": "Between 60 and 3600 seconds. Each poll takes about 15 seconds because the router needs pauses between requests.",
+          "scan_interval": "Between 60 and 3600 seconds. Each poll can take about 45 seconds because the router is slow to list its devices.",
           "keep_session": "Off: log out after each poll so the router's web interface stays usable. On: reuse one session (the web interface may then be locked out)."
         }
       }

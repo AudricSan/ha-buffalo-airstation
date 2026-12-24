@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Icon for the integration.
+- The polling option now gives the real duration of a poll, about 45 seconds instead of 15.
+- Documentation for the Home Assistant Marketplace. No change to the entities.
+
 ## 0.2.0
 
 - Device trackers: `upload_bps`, `download_bps` and `connection` (`wifi` / `wired`) attributes.
